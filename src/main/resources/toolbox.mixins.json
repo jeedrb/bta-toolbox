@@ -13,7 +13,8 @@
     "ToolMixin",
     "PauseMixin",
     "MinecraftMixin",
-    "JoinServerMixin"
+    "JoinServerMixin",
+    "ScreenSelectServerMixin"
   ],
   "client": [
     "compat.AetherAccessoriesMixin"

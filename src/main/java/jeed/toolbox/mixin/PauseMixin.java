@@ -34,7 +34,7 @@ public class PauseMixin {
 	private void saveWorldAchievements(ButtonElement button, CallbackInfo ci) {
 		if (button.id == 1 && ToolboxOptions.worldAchievements.value) { // pause screen quit button, if option enabled
 
-			mc.statsCounter.saveStats();
+			mc.statsCounter.saveStats(); // save current stats from memory to file
 
 			if (mc.isMultiplayerWorld()) { // multiplayer
 				saveDir = GameSettings.LAST_SERVER.value; // get the last joined IP, value is already sanitized
@@ -48,8 +48,6 @@ public class PauseMixin {
 
 	@Unique
 	private void saveAchievements(String saveFile) {
-		System.out.println(saveFile);
-
 		// create directories and files
 		try {
 			Path dirPath = Paths.get("stats/" + uuid);

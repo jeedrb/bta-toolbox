@@ -22,6 +22,7 @@ public class ToolboxConfig {
 			.withComponent(new BooleanOptionComponent(ToolboxOptions.deerSounds))
 			.withComponent(new BooleanOptionComponent(ToolboxOptions.fixAchievements))
 			.withComponent(new BooleanOptionComponent(ToolboxOptions.worldAchievements))
+			.withComponent(new BooleanOptionComponent(ToolboxOptions.deleteWorldAchievements))
 			.withComponent(new BooleanOptionComponent(ToolboxOptions.toolBreakSounds));
 
 		OptionsPages.register(toolboxOptions);

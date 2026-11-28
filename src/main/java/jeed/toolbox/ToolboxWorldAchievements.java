@@ -6,6 +6,7 @@ import net.minecraft.core.achievement.stat.StatsCounter;
 import net.minecraft.core.world.World;
 import net.minecraft.core.world.save.LevelStorage;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,8 +15,8 @@ import java.nio.file.StandardCopyOption;
 
 public class ToolboxWorldAchievements {
 
+	// load world achievements
 	public static void doWorldAchievements() {
-//		System.out.println("HELLO IS THIS WORKING");
 
 		Minecraft mc = Minecraft.getMinecraft();
 		World world = mc.currentWorld;
@@ -23,16 +24,14 @@ public class ToolboxWorldAchievements {
 		String uuid = mc.thePlayer.uuid.toString();
 		String saveDir = "null";
 
-//		System.out.println(storage.getDataFile("").getParentFile().getParentFile().getName() + " " + uuid);
-
 		if (mc.isMultiplayerWorld()) { // multiplayer
     		saveDir = GameSettings.LAST_SERVER.value + "_stats_" + uuid + "_unsent.dat";
 		} else { // singleplayer
 			saveDir = storage.getDataFile("").getParentFile().getParentFile().getName() + "_stats_" + uuid + "_unsent.dat";
 		}
-		System.out.println(saveDir);
+//		System.out.println(saveDir);
 
-		mc.statsCounter.wipe("I want to delete all the saved stats");
+		mc.statsCounter.wipe("I want to delete all the saved stats"); // wipe out all the loaded stats
 
 		// create directories and files
 		try {
@@ -48,8 +47,24 @@ public class ToolboxWorldAchievements {
 				mc.statsCounter = new StatsCounter(mc.session, mc.getMinecraftDir()); // load a fresh StatsCounter into memory
 			}
 
-			mc.statsCounter.saveStats(); // save the new stats stuff
+			mc.statsCounter.saveStats(); // save current stats from memory to file
 		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+
+	// deleting stats files
+	public static void deleteWorldAchievements(String worldDir) {
+		Minecraft mc = Minecraft.getMinecraft();
+		String uuid = mc.session.uuid.toString();
+		String saveDir = worldDir + "_stats_" + uuid + "_unsent.dat";
+
+		try {
+			Path worldStats = Paths.get("stats/" + uuid + "/" + saveDir);
+			Files.deleteIfExists(worldStats);
+			System.out.println("Deleted " + saveDir);
+		} catch (IOException e) {
+			System.out.println("Couldn't delete " + saveDir);
 			e.printStackTrace();
 		}
 	}
