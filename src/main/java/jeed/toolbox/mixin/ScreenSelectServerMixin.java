@@ -36,9 +36,8 @@ public class ScreenSelectServerMixin extends ScreenPaged {
 		method = "deleteEntry",
 		at = @At("HEAD")
 	)
-	private void deleteWorldAchievements(ServerEntry entry, CallbackInfo ci) {
+	private void deleteServerAchievements(ServerEntry entry, CallbackInfo ci) {
 		if (this.selectedPage == PAGE_HISTORY && ToolboxOptions.worldAchievements.value && ToolboxOptions.deleteWorldAchievements.value) { // if BOTH options are enabled
-			System.out.println("bye " + entry.getServerAddress().toString().replace(":", "_"));
 			ToolboxWorldAchievements.deleteWorldAchievements(entry.getServerAddress().toString().replace(":", "_"));
 		}
 	}

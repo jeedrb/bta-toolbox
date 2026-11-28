@@ -8,6 +8,7 @@ options.hideAetherAccessories=Hide Aether Accessories
 options.fixAchievements=Fix Achievements
 options.toolBreakSounds=Tool Break Sounds
 options.worldAchievements=Per-World Achievements
+options.deleteWorldAchievements=Wipe Achievements on Delete
 
 subtitles.mob.deer=Deer living
 subtitles.mob.deer.hurt=Deer hurt

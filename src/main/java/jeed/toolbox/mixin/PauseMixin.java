@@ -57,6 +57,8 @@ public class PauseMixin {
 			Path worldStats = Paths.get("stats/" + uuid + "/" + saveFile);
 
 			Files.copy(originalStats, worldStats, StandardCopyOption.REPLACE_EXISTING);
+
+			System.out.println("Saved stats to " + worldStats);
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

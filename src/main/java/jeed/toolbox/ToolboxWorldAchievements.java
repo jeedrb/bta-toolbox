@@ -29,9 +29,9 @@ public class ToolboxWorldAchievements {
 		} else { // singleplayer
 			saveDir = storage.getDataFile("").getParentFile().getParentFile().getName() + "_stats_" + uuid + "_unsent.dat";
 		}
-//		System.out.println(saveDir);
 
 		mc.statsCounter.wipe("I want to delete all the saved stats"); // wipe out all the loaded stats
+		System.out.println("Wiping stats from memory");
 
 		// create directories and files
 		try {
@@ -45,6 +45,10 @@ public class ToolboxWorldAchievements {
 			if (Files.exists(worldStats)) {
 				Files.copy(worldStats, originalStats, StandardCopyOption.REPLACE_EXISTING); // copy over the saved worldStats if it exists
 				mc.statsCounter = new StatsCounter(mc.session, mc.getMinecraftDir()); // load a fresh StatsCounter into memory
+
+				System.out.println("Found and loaded stats file " + worldStats);
+			} else {
+				System.out.println("No stats file found, starting fresh");
 			}
 
 			mc.statsCounter.saveStats(); // save current stats from memory to file
@@ -61,10 +65,14 @@ public class ToolboxWorldAchievements {
 
 		try {
 			Path worldStats = Paths.get("stats/" + uuid + "/" + saveDir);
-			Files.deleteIfExists(worldStats);
-			System.out.println("Deleted " + saveDir);
+
+			if (Files.exists(worldStats)) {
+				Files.deleteIfExists(worldStats);
+				System.out.println("Deleted stats file " + worldStats);
+			} else {
+				System.out.println("No stats file to delete");
+			}
 		} catch (IOException e) {
-			System.out.println("Couldn't delete " + saveDir);
 			e.printStackTrace();
 		}
 	}
